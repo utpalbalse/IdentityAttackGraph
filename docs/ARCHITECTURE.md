@@ -246,6 +246,26 @@ nhiid/
 └── LICENSE
 ```
 
+### 6.1 The `nhiid` identifier namespace
+
+The product is **IdentityAttackGraph**. Internal identifiers use the shorter `nhiid` prefix
+(non-human identity, ID). The split is deliberate, not leftover.
+
+| Identifier class | Example | Why it stays short and fixed |
+|------------------|---------|------------------------------|
+| Environment variables | `NHIID_DATABASE_DSN`, `NHIID_AUTH_MODE` | Configuration contract. Renaming breaks every existing deployment and every Helm values file. |
+| Prometheus metrics | `nhiid_jobs_failed_total` | Metric names are effectively permanent: dashboards, alert rules, and recording rules all bind to them by name. |
+| AWS resource tag key | `nhiid:criticality=crown_jewel` | Tag keys get stamped onto real infrastructure. A rename silently stops matching resources that are already tagged, so crown jewels quietly stop being crown jewels. |
+| Kubernetes / Helm names | `nhiid-worker`, `nhiid.fullname` | Changing rendered resource names forces a delete-and-recreate rather than a rolling upgrade. |
+
+Tag keys and metric prefixes want to be short, lowercase, and stable, none of which
+`identityattackgraph` is. The prefix also reads correctly to the intended audience: NHI is the
+established industry term for non-human identity, so `nhiid:criticality` is legible to a cloud
+security engineer who has never seen this project before.
+
+The rule: **prose and user-facing names say IdentityAttackGraph. Identifiers that get written into
+infrastructure, scraped by Prometheus, or read out of an environment say `nhiid`.**
+
 ---
 
 ## 7. Assumptions

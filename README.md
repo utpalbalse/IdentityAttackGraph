@@ -341,6 +341,13 @@ deploy/      docker-compose · Dockerfiles · helm · terraform · loadtest
 docs/        design docs + committed sample reports
 ```
 
+**On the `nhiid` prefix.** The product is IdentityAttackGraph; the identifiers use a shorter
+`nhiid` namespace (non-human identity, ID). That covers the `NHIID_*` environment variables,
+the Prometheus metric names, the Helm resource names, and the `nhiid:criticality` tag key.
+Those four get written into infrastructure, scraped by dashboards, or read out of an
+environment, so they need to be short and stable rather than descriptive. Reasoning in
+[ARCHITECTURE.md §6.1](docs/ARCHITECTURE.md).
+
 ## Status
 
 Phases 0–6 complete: discovery → graph → risk → detection → triage/remediation → export, plus production deploy (Helm/Terraform), observability (Prometheus + OTel), RBAC/OIDC, alerting, GraphQL, and a narrated attack-path demo. See [ROADMAP.md](docs/ROADMAP.md).
