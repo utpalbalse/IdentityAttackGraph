@@ -9,8 +9,8 @@ import (
 	"github.com/utpalbalse/IdentityAttackGraph/internal/models"
 )
 
-// builder normalizes a parsed cluster snapshot into NHIID records. It is pure (no I/O), so the
-// collector just feeds it a snapshot.
+// builder normalizes a parsed cluster snapshot into IdentityAttackGraph records. It is pure (no
+// I/O), so the collector just feeds it a snapshot.
 type builder struct {
 	cluster    string
 	accountRef string

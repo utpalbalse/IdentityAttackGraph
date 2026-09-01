@@ -1,4 +1,4 @@
-// Package api provides REST handlers for NHIID.
+// Package api provides REST handlers for IdentityAttackGraph.
 package api
 
 import (

@@ -136,7 +136,7 @@ variable "redis_engine_version" {
 
 # ---- IRSA / collector ----
 variable "app_namespace" {
-  description = "Kubernetes namespace the NHIID release runs in."
+  description = "Kubernetes namespace the IdentityAttackGraph release runs in."
   type        = string
   default     = "nhiid"
 }

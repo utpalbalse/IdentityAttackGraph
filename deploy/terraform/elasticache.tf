@@ -1,7 +1,7 @@
 resource "aws_security_group" "redis" {
   count       = var.redis_enabled ? 1 : 0
   name_prefix = "${local.name}-redis-"
-  description = "NHIID ElastiCache Redis access from EKS nodes"
+  description = "IdentityAttackGraph ElastiCache Redis access from EKS nodes"
   vpc_id      = module.vpc.vpc_id
 
   ingress {
@@ -38,7 +38,7 @@ resource "aws_elasticache_subnet_group" "this" {
 resource "aws_elasticache_replication_group" "this" {
   count                      = var.redis_enabled ? 1 : 0
   replication_group_id       = "${local.name}-redis"
-  description                = "NHIID rate-limiter cache"
+  description                = "IdentityAttackGraph rate-limiter cache"
   engine                     = "redis"
   engine_version             = var.redis_engine_version
   node_type                  = var.redis_node_type

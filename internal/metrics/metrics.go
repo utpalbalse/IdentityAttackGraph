@@ -1,5 +1,6 @@
-// Package metrics defines NHIID's Prometheus instrumentation and a /metrics handler. Metric names
-// match docs/RUNBOOK.md so the documented alerts (ingestion lag, job failures) are real.
+// Package metrics defines IdentityAttackGraph's Prometheus instrumentation and a /metrics handler.
+// Metric names match docs/RUNBOOK.md so the documented alerts (ingestion lag, job failures) are
+// real.
 package metrics
 
 import (

@@ -58,7 +58,7 @@ with the latency histogram above.
 | Collector errors spike | target trust/policy change | verify assume-role/WIF + ExternalId |
 
 ## Credential / access runbook
-- NHIID pod identity = IRSA role; target access = assume-role (ExternalId) / GCP WIF.
+- IdentityAttackGraph pod identity = IRSA role; target access = assume-role (ExternalId) / GCP WIF.
 - **Rotate ExternalId:** update Terraform var → apply → confirm collectors recover.
 - **Revoke a target account:** remove the trust statement; collectors for it fail closed.
 - No long-lived target creds exist to rotate by design.

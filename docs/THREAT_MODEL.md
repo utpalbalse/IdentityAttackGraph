@@ -12,14 +12,14 @@ force-multiplier, so the tool itself is modeled as a high-value target.
 |---|-------|----------------|
 | A1 | Identity inventory + graph | A complete map of every NHI, its privileges, and reachable blast radius. A roadmap for an attacker. |
 | A2 | Secret-exposure findings | Pointers to where real credential material leaked (repo, CI, artifact). |
-| A3 | NHIID's own cloud access (IRSA role / read roles in target accounts) | Read access to IAM/CloudTrail across the org. |
+| A3 | IdentityAttackGraph's own cloud access (IRSA role / read roles in target accounts) | Read access to IAM/CloudTrail across the org. |
 | A4 | Postgres system-of-record | All normalized data + provenance + audit log. |
 | A5 | Detection logic & suppressions | If an attacker can edit suppressions, they blind the tool. |
 | A6 | API tokens / operator sessions | Access to all of the above. |
 
-**Design rule:** NHIID stores **no long-lived target-cloud credentials** and **never the secret
-material itself** — only metadata, fingerprints, and locations. Findings reference *where* a
-secret is, not its value.
+**Design rule:** IdentityAttackGraph stores **no long-lived target-cloud credentials** and **never
+the secret material itself** — only metadata, fingerprints, and locations. Findings reference
+*where* a secret is, not its value.
 
 ---
 
@@ -55,10 +55,10 @@ secret is, not its value.
   No `secretsmanager:GetSecretValue` on secret bodies — we read metadata/ARNs only.
 - **No standing creds:** STS assume-role with `ExternalId` + session tagging; GCP workload identity
   federation. Tokens are short-lived and never persisted.
-- **Tamper-evidence:** all collector activity is itself logged in the target's CloudTrail; NHIID
-  records `collector_run` provenance to reconcile.
-- **Blast-radius containment:** a compromised NHIID can *read* a lot, so target trust policies
-  pin the exact NHIID principal + ExternalId; rotation runbook exists.
+- **Tamper-evidence:** all collector activity is itself logged in the target's CloudTrail;
+  IdentityAttackGraph records `collector_run` provenance to reconcile.
+- **Blast-radius containment:** a compromised IdentityAttackGraph can *read* a lot, so target trust
+  policies pin the exact IdentityAttackGraph principal + ExternalId; rotation runbook exists.
 
 ### B4 — SCM scanning (worker ↔ GitHub/GitLab)
 - Scanner token is read-only, scoped to required orgs; stored in the secret store.
@@ -75,7 +75,7 @@ secret is, not its value.
 
 | Risk | Threat | Mitigation |
 |------|--------|------------|
-| **Critical** | Compromise of NHIID → org-wide identity map + read access | No standing target creds; least-priv read roles pinned to ExternalId; encrypted store; full audit; secret bodies never read/stored. |
+| **Critical** | Compromise of IdentityAttackGraph → org-wide identity map + read access | No standing target creds; least-priv read roles pinned to ExternalId; encrypted store; full audit; secret bodies never read/stored. |
 | **High** | Secret-exposure findings leak the secrets they describe | Findings store location + fingerprint only; secret values never persisted or logged; redacting log handler. |
 | **High** | Attacker edits suppressions/detections to blind the tool | Suppression changes are admin-only, audited, and version-pinned to snapshots; alert on suppression churn. |
 | **High** | Over-broad collector IAM role | Hard-coded least-privilege policy in Terraform; CI lints the policy; deny `GetSecretValue`/`kms:Decrypt`. |

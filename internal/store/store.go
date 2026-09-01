@@ -1,4 +1,4 @@
-// Package store provides pgx-based repositories for every NHIID entity.
+// Package store provides pgx-based repositories for every IdentityAttackGraph entity.
 // All writes use ON CONFLICT ... DO UPDATE (idempotent upserts keyed by external_id).
 // Queries are plain SQL; no ORM or codegen dependency.
 package store

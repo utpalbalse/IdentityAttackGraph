@@ -1,7 +1,7 @@
-// Package risk implements NHIID's transparent, weighted risk score. The composite is a weighted
-// sum of six explainable sub-scores; every sub-score lists the discrete signals that produced it.
-// There is no opaque ML in the score — anomaly detections feed the usage factor as evidenced
-// boolean signals. See docs/RISK_MODEL.md.
+// Package risk implements IdentityAttackGraph's transparent, weighted risk score. The composite is
+// a weighted sum of six explainable sub-scores; every sub-score lists the discrete signals that
+// produced it. There is no opaque ML in the score — anomaly detections feed the usage factor as
+// evidenced boolean signals. See docs/RISK_MODEL.md.
 package risk
 
 import (

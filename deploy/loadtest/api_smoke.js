@@ -1,4 +1,4 @@
-// k6 load test for the NHIID read API. Exercises the hot read paths (inventory, findings, triage,
+// k6 load test for the IdentityAttackGraph read API. Exercises the hot read paths (inventory, findings, triage,
 // graph) under a ramped load and asserts latency/error SLOs. Run against a seeded stack:
 //
 //   BASE_URL=http://localhost:8080 TOKEN=... k6 run deploy/loadtest/api_smoke.js

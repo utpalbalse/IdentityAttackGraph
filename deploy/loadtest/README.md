@@ -1,7 +1,7 @@
 # Load test (k6)
 
-`api_smoke.js` ramps to 20 VUs against the NHIID read API and asserts latency + error SLOs
-(p95 < 300ms, p99 < 500ms, < 1% errors) across the hot read paths: inventory, findings, triage,
+`api_smoke.js` ramps to 20 VUs against the IdentityAttackGraph read API and asserts latency + error
+SLOs (p95 < 300ms, p99 < 500ms, < 1% errors) across the hot read paths: inventory, findings, triage,
 and the graph.
 
 ## Run

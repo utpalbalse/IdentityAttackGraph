@@ -27,7 +27,7 @@ func (s *slackNotifier) Send(ctx context.Context, alerts []Alert) error {
 // findings in detail and summarize the remainder.
 func slackPayload(alerts []Alert) map[string]any {
 	const maxDetailed = 20
-	header := fmt.Sprintf("NHIID: %d new finding%s", len(alerts), plural(len(alerts)))
+	header := fmt.Sprintf("IdentityAttackGraph: %d new finding%s", len(alerts), plural(len(alerts)))
 
 	blocks := []any{
 		map[string]any{

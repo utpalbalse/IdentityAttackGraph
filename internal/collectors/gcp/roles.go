@@ -154,7 +154,7 @@ func isExternalMember(m string) bool {
 	return t == "principalSet" || t == "principal"
 }
 
-// memberKind maps a member to a NHIID identity kind for stub creation.
+// memberKind maps a member to a IdentityAttackGraph identity kind for stub creation.
 func memberKind(m string) models.IdentityKind {
 	switch {
 	case isServiceAccountMember(m):

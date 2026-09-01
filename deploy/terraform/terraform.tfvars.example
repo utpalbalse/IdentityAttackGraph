@@ -31,7 +31,7 @@ redis_node_type = "cache.t4g.micro"
 # --- Collector (cross-account discovery) ---
 app_namespace       = "nhiid"
 app_service_account = "nhiid"
-# Member accounts NHIID may assume into. Leave empty to allow any account's collector role.
+# Member accounts IdentityAttackGraph may assume into. Leave empty to allow any account's collector role.
 collector_member_account_ids = [
   # "111122223333",
   # "444455556666",

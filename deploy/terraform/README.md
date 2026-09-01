@@ -1,4 +1,4 @@
-# NHIID Terraform (AWS / EKS)
+# IdentityAttackGraph Terraform (AWS / EKS)
 
 Provisions the production substrate for IdentityAttackGraph:
 
@@ -6,10 +6,11 @@ Provisions the production substrate for IdentityAttackGraph:
 - **EKS** — managed cluster + node group, OIDC provider (IRSA), core addons + EBS CSI.
 - **RDS Postgres 16** — encrypted, private, SG-restricted to EKS nodes; DSN stored in Secrets Manager.
 - **ElastiCache Redis** — single node for the rate limiter (optional).
-- **IRSA** — a hub role bound to the NHIID ServiceAccount that can `sts:AssumeRole` into
-  read-only collector roles in member accounts and read the DB secret. **No static cloud creds.**
-- **`modules/collector-member-role`** — reusable, least-privilege read-only role to deploy in
-  *each* AWS account NHIID inventories, with an ExternalId-guarded trust to the hub role.
+- **IRSA** — a hub role bound to the IdentityAttackGraph ServiceAccount that can `sts:AssumeRole`
+  into read-only collector roles in member accounts and read the DB secret. **No static cloud
+  creds.**
+- **`modules/collector-member-role`** — reusable, least-privilege read-only role to deploy in *each*
+  AWS account IdentityAttackGraph inventories, with an ExternalId-guarded trust to the hub role.
 
 These map to Roadmap **Phase 5** (`helm install` on EKS; collectors use IRSA + assume-role).
 

@@ -1,7 +1,7 @@
 # Security group: allow Postgres only from the EKS node group.
 resource "aws_security_group" "rds" {
   name_prefix = "${local.name}-rds-"
-  description = "NHIID RDS Postgres access from EKS nodes"
+  description = "IdentityAttackGraph RDS Postgres access from EKS nodes"
   vpc_id      = module.vpc.vpc_id
 
   ingress {
@@ -81,7 +81,7 @@ resource "aws_db_subnet_group" "this" {
 # `database-dsn` key. See deploy/terraform/README.md.
 resource "aws_secretsmanager_secret" "db_dsn" {
   name        = "${local.name}/database-dsn"
-  description = "NHIID Postgres DSN (host/credentials)"
+  description = "IdentityAttackGraph Postgres DSN (host/credentials)"
   tags        = local.tags
 }
 

@@ -1,7 +1,8 @@
 // Package aws collects IAM principals, credentials, trust relationships, and usage events from a
 // single AWS account. It authenticates via assume-role (with ExternalId) for cross-account access
-// so NHIID stores no long-lived target credentials (see docs/THREAT_MODEL.md). All collection is
-// read-only; the required least-privilege policy is documented in docs/AWS_COLLECTOR.md.
+// so IdentityAttackGraph stores no long-lived target credentials (see docs/THREAT_MODEL.md). All
+// collection is read-only; the required least-privilege policy is documented in
+// docs/AWS_COLLECTOR.md.
 package aws
 
 import (
@@ -116,7 +117,7 @@ func defaultRegion(r string) string {
 	return "us-east-1"
 }
 
-// accountRef normalizes an account id into NHIID's canonical "aws:<id>" form.
+// accountRef normalizes an account id into IdentityAttackGraph's canonical "aws:<id>" form.
 func accountRef(accountID string) string {
 	accountID = strings.TrimPrefix(accountID, "aws:")
 	return "aws:" + accountID

@@ -7,7 +7,7 @@ locals {
   ] : ["arn:aws:iam::*:role/${var.collector_member_role_name}"]
 }
 
-# Least-priv permissions for the NHIID app pods: assume read-only collector roles in member
+# Least-priv permissions for the IdentityAttackGraph app pods: assume read-only collector roles in member
 # accounts, and read the database DSN secret. No direct cloud-read perms live here — discovery
 # happens through the assumed member-account role with an ExternalId-guarded trust.
 data "aws_iam_policy_document" "collector" {
@@ -28,7 +28,7 @@ data "aws_iam_policy_document" "collector" {
 
 resource "aws_iam_policy" "collector" {
   name_prefix = "${local.name}-collector-"
-  description = "NHIID app: assume member-account collector roles + read DB secret"
+  description = "IdentityAttackGraph app: assume member-account collector roles + read DB secret"
   policy      = data.aws_iam_policy_document.collector.json
   tags        = local.tags
 }

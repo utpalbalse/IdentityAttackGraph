@@ -1,4 +1,4 @@
-# NHIID default configuration. Override any value via env: NHIID_<SECTION>_<KEY> (upper snake).
+# IdentityAttackGraph default configuration. Override any value via env: NHIID_<SECTION>_<KEY> (upper snake).
 # Secrets (db password, tokens) should come from env / secret store, never this file.
 
 server:

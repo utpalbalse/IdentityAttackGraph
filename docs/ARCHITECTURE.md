@@ -1,13 +1,14 @@
 # IdentityAttackGraph Architecture
 
-This document is the authoritative design reference for IdentityAttackGraph. It covers the 
-architecture overview, component diagram, data flow, deployment topology, and the repository structure.
+This document is the authoritative design reference for IdentityAttackGraph. It covers the
+architecture overview, component diagram, data flow, deployment topology, and the repository
+structure.
 
 ---
 
 ## 1. Design goals & principles
 
-NHIID is built like a real enterprise security platform, not a script:
+IdentityAttackGraph is built like a real enterprise security platform, not a script:
 
 - **Graph-first data model.** Identities, secrets, workloads, roles, resources, and trust
   relationships are nodes and edges. Almost every interesting security question
@@ -188,8 +189,9 @@ seed the DB so no cloud creds are required.
 ```
 
 Collectors authenticate to target accounts via **assume-role (AWS)** and **workload identity
-federation (GCP)** — NHIID stores no long-lived target credentials. Its own pod identity is an
-IRSA role; target access is least-privilege read-only (`SecurityAudit`-style + specific reads).
+federation (GCP)** — IdentityAttackGraph stores no long-lived target credentials. Its own pod
+identity is an IRSA role; target access is least-privilege read-only (`SecurityAudit`-style +
+specific reads).
 
 ---
 
@@ -272,7 +274,8 @@ infrastructure, scraped by Prometheus, or read out of an environment say `nhiid`
 
 - Read-only access to target clouds is acceptable and grantable (SecurityAudit + targeted reads).
 - CloudTrail / Cloud Audit Logs are enabled in target accounts (delivered to a log bucket or
-  queryable). Where not, NHIID degrades to snapshot-only inventory (no usage/anomaly signals).
+  queryable). Where not, IdentityAttackGraph degrades to snapshot-only inventory (no usage/anomaly
+  signals).
 - Single-region control plane for MVP; multi-region is a later concern.
 - "Owner" mapping comes from tags/labels, IaC metadata, or an uploaded ownership CSV — there is
   no universal owner source, so we support several and record provenance.
@@ -282,7 +285,7 @@ infrastructure, scraped by Prometheus, or read out of an environment say `nhiid`
 ## 8. Non-goals (architecture level)
 
 - Not an inline enforcement / blocking control (no PEP, no admission webhook that denies).
-  NHIID **detects and recommends**; it does not sit in the auth path.
+  IdentityAttackGraph **detects and recommends**; it does not sit in the auth path.
 - Not a SIEM. It ingests identity-relevant events, not all logs.
 - Not a secrets manager. It *finds* secrets and exposure; it does not store or broker them.
 - Not a CSPM for general misconfig. It is identity-centric by design.

@@ -1,6 +1,7 @@
-// Package detect implements NHIID's detection engine: rule-based detectors over current state
-// and statistical anomaly detectors over usage history. Every detector returns evidence-backed,
-// explainable findings with a stable fingerprint for dedupe. See docs/DETECTIONS.md.
+// Package detect implements IdentityAttackGraph's detection engine: rule-based detectors over
+// current state and statistical anomaly detectors over usage history. Every detector returns
+// evidence-backed, explainable findings with a stable fingerprint for dedupe. See
+// docs/DETECTIONS.md.
 package detect
 
 import (

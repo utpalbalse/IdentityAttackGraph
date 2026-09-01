@@ -18,7 +18,7 @@ two sources:
    **[SecretSweep](https://github.com/utpalbalse/SecretSweep)** (a Python scanner: 36 patterns +
    entropy over source, git history, K8s/Terraform, archives, notebooks, CI configs) by ingesting
    its JSON/SARIF report, so that richer scanner can run where it belongs (CI) without embedding a
-   Python runtime in NHIID's Go image.
+   Python runtime in IdentityAttackGraph's Go image.
 
 Both produce the identical normalized exposures. Implementation:
 [internal/collectors/repo/](../internal/collectors/repo/) (`scan.go` for the live scanner).
@@ -42,8 +42,9 @@ or SARIF 2.1.0 `runs[].results[]`). Each finding becomes an exposure with a stab
 (`sha256(repo|file|line|rule)`), so re-scanning is idempotent (migration 0005 dedupes by
 fingerprint).
 
-**No secret material is stored.** SecretSweep does not emit secret values, and neither does NHIID —
-exposures carry repo + path + line + pattern + fingerprint only (threat-model rule).
+**No secret material is stored.** SecretSweep does not emit secret values, and neither does
+IdentityAttackGraph — exposures carry repo + path + line + pattern + fingerprint only (threat-model
+rule).
 
 ## Usage
 
@@ -51,7 +52,7 @@ exposures carry repo + path + line + pattern + fingerprint only (threat-model ru
 # 1) scan with SecretSweep (your tool)
 secretsweep ./acme-billing --json report.json     # or: --sarif report.sarif
 
-# 2) ingest into NHIID
+# 2) ingest into IdentityAttackGraph
 go run ./cmd/collector --provider repo \
   --report report.json \
   --repo acme/billing --repo-provider github --repo-visibility private

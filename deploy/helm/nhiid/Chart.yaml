@@ -1,7 +1,7 @@
 apiVersion: v2
 name: nhiid
 description: |
-  IdentityAttackGraph (NHIID) — non-human identity inventory & detection.
+  IdentityAttackGraph — non-human identity inventory & detection.
   Deploys the API, worker, and web UI. Postgres/Redis/NATS are expected to be
   provided externally (RDS/ElastiCache/managed NATS) in production; optional
   in-cluster subcharts are available for dev/standalone use.

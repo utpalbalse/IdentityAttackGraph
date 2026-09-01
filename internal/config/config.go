@@ -1,6 +1,6 @@
-// Package config loads NHIID configuration from a YAML file with environment overrides.
-// Override any leaf via NHIID_<SECTION>_<KEY>, e.g. NHIID_DATABASE_DSN. Secrets should be
-// supplied via env / a secret store, never committed to the YAML.
+// Package config loads IdentityAttackGraph configuration from a YAML file with environment
+// overrides. Override any leaf via NHIID_<SECTION>_<KEY>, e.g. NHIID_DATABASE_DSN. Secrets should
+// be supplied via env / a secret store, never committed to the YAML.
 package config
 
 import (

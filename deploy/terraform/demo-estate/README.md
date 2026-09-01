@@ -1,8 +1,8 @@
-# Demo estate — a disposable, vulnerable-by-design AWS account for NHIID
+# Demo estate — a disposable, vulnerable-by-design AWS account for IdentityAttackGraph
 
-This Terraform builds the smallest **real** AWS environment that reproduces NHIID's hero finding on
-live data, then tears down in one command. It's the cloud analog of a deliberately-broken app you'd
-install to demo a scanner.
+This Terraform builds the smallest **real** AWS environment that reproduces IdentityAttackGraph's
+hero finding on live data, then tears down in one command. It's the cloud analog of a
+deliberately-broken app you'd install to demo a scanner.
 
 ```
 svc-billing-export (IAM user + access key)      ← "leaked" into a repo

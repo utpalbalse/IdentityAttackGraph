@@ -15,7 +15,7 @@ type Collector struct {
 }
 
 // New constructs a GCP collector. Authentication is via ADC/WIF (or an optional credentials file);
-// no long-lived keys are stored by NHIID.
+// no long-lived keys are stored by IdentityAttackGraph.
 func New(opts Options, log *slog.Logger) *Collector {
 	return &Collector{opts: opts, log: log}
 }

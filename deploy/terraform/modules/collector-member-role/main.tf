@@ -1,4 +1,4 @@
-# Read-only collector role for a single member account. Apply this in EACH AWS account NHIID
+# Read-only collector role for a single member account. Apply this in EACH AWS account IdentityAttackGraph
 # should inventory. It trusts the central hub IRSA role, gated by a shared ExternalId, and grants
 # only the read permissions the AWS collector needs (IAM/STS introspection + CloudTrail lookup).
 
@@ -91,7 +91,7 @@ resource "aws_iam_role" "collector" {
   name                 = var.role_name
   assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
-  description          = "NHIID read-only non-human-identity collector role"
+  description          = "IdentityAttackGraph read-only non-human-identity collector role"
   tags                 = var.tags
 }
 

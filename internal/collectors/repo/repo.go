@@ -6,8 +6,8 @@
 //   - ScanPath: scan a checked-out working tree directly with the built-in scanner (scan.go) — a
 //     curated set of high-confidence provider patterns plus an entropy-guarded generic rule.
 //
-// Either way, per the threat model NHIID stores the location + a fingerprint, never the secret
-// value. See docs/REPO_SCANNER.md.
+// Either way, per the threat model IdentityAttackGraph stores the location + a fingerprint,
+// never the secret value. See docs/REPO_SCANNER.md.
 package repo
 
 import (

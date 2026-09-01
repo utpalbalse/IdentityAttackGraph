@@ -1,7 +1,7 @@
 # =============================================================================
-# NHIID demo estate — deliberately vulnerable, deliberately disposable.
+# IdentityAttackGraph demo estate — deliberately vulnerable, deliberately disposable.
 #
-# This builds the smallest real AWS environment that reproduces NHIID's hero
+# This builds the smallest real AWS environment that reproduces IdentityAttackGraph's hero
 # finding on live data: a leaked access key that can assume a weakly-guarded
 # role that can read a crown-jewel S3 bucket.
 #
@@ -25,7 +25,7 @@ provider "aws" {
   region = var.region
 
   # Stamp every resource so it is obvious in the console (and to any teammate)
-  # that this is a disposable NHIID demo estate, not production.
+  # that this is a disposable IdentityAttackGraph demo estate, not production.
   default_tags {
     tags = merge({
       "nhiid:estate"  = "demo"
@@ -194,7 +194,7 @@ resource "aws_iam_role_policy" "over_privileged_ci" {
 }
 
 # -----------------------------------------------------------------------------
-# The read-only role NHIID assumes to collect. Reuses the shared module so this
+# The read-only role IdentityAttackGraph assumes to collect. Reuses the shared module so this
 # estate exercises the exact same collection path a real member account would.
 # -----------------------------------------------------------------------------
 module "collector_role" {

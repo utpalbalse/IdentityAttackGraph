@@ -5,7 +5,7 @@ variable "role_name" {
 }
 
 variable "trusted_role_arn" {
-  description = "ARN of the NHIID hub IRSA role (terraform output irsa_role_arn from the main stack) that may assume this role."
+  description = "ARN of the IdentityAttackGraph hub IRSA role (terraform output irsa_role_arn from the main stack) that may assume this role."
   type        = string
 }
 

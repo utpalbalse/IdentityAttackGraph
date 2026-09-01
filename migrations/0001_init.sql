@@ -1,4 +1,4 @@
--- NHIID core schema. See docs/DATA_MODEL.md for the narrative.
+-- IdentityAttackGraph core schema. See docs/DATA_MODEL.md for the narrative.
 -- Idempotent-friendly: uses IF NOT EXISTS where practical.
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;

@@ -45,7 +45,7 @@ saved cursor (`cloudtrail_after` timestamp in `collector_state`). First run pull
 
 ---
 
-## Least-privilege IAM policy (the role NHIID assumes)
+## Least-privilege IAM policy (the role IdentityAttackGraph assumes)
 
 Attach this to the role in each target account. It is read-only and deliberately **excludes**
 `secretsmanager:GetSecretValue` and `kms:Decrypt` — the collector reads metadata, never secret
@@ -99,7 +99,7 @@ still succeeds; resources simply never reach `crown_jewel` criticality.
 
 ## Trust policy on the assumed role
 
-Pin the exact NHIID principal and require an ExternalId (confused-deputy guard):
+Pin the exact IdentityAttackGraph principal and require an ExternalId (confused-deputy guard):
 
 ```json
 {

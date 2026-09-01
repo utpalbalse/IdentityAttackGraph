@@ -29,8 +29,9 @@ Default weights (sum = 1.0):
 | `freshness`   | 0.10 | Stale/unrotated raises likelihood but is lower direct impact. |
 
 Rationale for the split: **impact factors** (privilege + blast = 0.44) and **pre-compromise
-exposure** (0.20) dominate, because NHIID's job is to prevent incidents, not just chase noise.
-Live-behavior `usage` is meaningful but kept below impact factors to suppress false positives.
+exposure** (0.20) dominate, because IdentityAttackGraph's job is to prevent incidents, not just
+chase noise. Live-behavior `usage` is meaningful but kept below impact factors to suppress false
+positives.
 
 Severity bands: `0–24 low · 25–49 medium · 50–74 high · 75–100 critical`.
 

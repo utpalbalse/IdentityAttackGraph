@@ -1,5 +1,5 @@
 # Inputs for the throwaway demo estate. Every default is chosen so `terraform apply` with no
-# tfvars produces the "leaked key -> crown jewel" storyline NHIID is built to find. Override the
+# tfvars produces the "leaked key -> crown jewel" storyline IdentityAttackGraph is built to find. Override the
 # prefix if you run more than one estate in the same account.
 
 variable "region" {
@@ -21,13 +21,13 @@ variable "criticality_tag_key" {
 }
 
 variable "create_collector_role" {
-  description = "Create the read-only role NHIID assumes to collect. Leave true for the realistic cross-account setup; you can also just run the collector with your own credentials same-account (see README)."
+  description = "Create the read-only role IdentityAttackGraph assumes to collect. Leave true for the realistic cross-account setup; you can also just run the collector with your own credentials same-account (see README)."
   type        = bool
   default     = true
 }
 
 variable "collector_trusted_principal_arn" {
-  description = "ARN allowed to assume the read-only collector role. Empty = this account's root (any principal in the account that also has sts:AssumeRole). For a real hub, pass the NHIID IRSA role ARN."
+  description = "ARN allowed to assume the read-only collector role. Empty = this account's root (any principal in the account that also has sts:AssumeRole). For a real hub, pass the IdentityAttackGraph IRSA role ARN."
   type        = string
   default     = ""
 }

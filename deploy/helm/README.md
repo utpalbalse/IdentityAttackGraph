@@ -1,6 +1,6 @@
-# NHIID Helm chart
+# IdentityAttackGraph Helm chart
 
-Deploys the IdentityAttackGraph (NHIID) **api**, **worker**, and **web** to Kubernetes.
+Deploys the IdentityAttackGraph **api**, **worker**, and **web** to Kubernetes.
 Postgres, Redis, and NATS are expected to be supplied externally (RDS / ElastiCache / managed
 NATS) in production; optional in-cluster subcharts are bundled for dev/standalone use.
 

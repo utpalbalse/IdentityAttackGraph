@@ -38,7 +38,7 @@ worth reporting as one. They come out of [docs/THREAT_MODEL.md](docs/THREAT_MODE
   sessions gated by an `ExternalId`, and GCP uses workload identity federation. Nothing long-lived
   is persisted.
 - **Collection is read-only.** Every documented target policy grants only `Get*` / `List*` /
-  `Describe*` and `cloudtrail:LookupEvents`. NHIID never mutates a target account.
+  `Describe*` and `cloudtrail:LookupEvents`. IdentityAttackGraph never mutates a target account.
 - **Collector activity is auditable.** Collection appears in the target's own CloudTrail, and
   `collector_runs` records provenance for reconciliation.
 

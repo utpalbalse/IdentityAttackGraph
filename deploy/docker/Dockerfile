@@ -1,4 +1,4 @@
-# Single image that contains all NHIID binaries (api, worker, collector, migrate).
+# Single image that contains all IdentityAttackGraph binaries (api, worker, collector, migrate).
 # Services in docker-compose select which one to run via `command:`.
 FROM golang:1.26-alpine AS build
 WORKDIR /src

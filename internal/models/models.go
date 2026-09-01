@@ -1,6 +1,6 @@
-// Package models defines NHIID's unified domain schema — the canonical, provider-agnostic
-// representation that every collector normalizes into. These types mirror the SQL in
-// migrations/0001_init.sql and are documented in docs/DATA_MODEL.md.
+// Package models defines IdentityAttackGraph's unified domain schema — the canonical,
+// provider-agnostic representation that every collector normalizes into. These types mirror the SQL
+// in migrations/0001_init.sql and are documented in docs/DATA_MODEL.md.
 package models
 
 import (

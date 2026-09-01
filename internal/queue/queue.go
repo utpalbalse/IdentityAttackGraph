@@ -1,6 +1,6 @@
-// Package queue is a thin NATS JetStream wrapper for NHIID's async job flow. The API publishes
-// collection jobs; the worker consumes them durably (at-least-once, manual ack). If NATS is
-// unavailable the caller degrades to running collection in-process, so the stack still works.
+// Package queue is a thin NATS JetStream wrapper for IdentityAttackGraph's async job flow. The API
+// publishes collection jobs; the worker consumes them durably (at-least-once, manual ack). If NATS
+// is unavailable the caller degrades to running collection in-process, so the stack still works.
 package queue
 
 import (

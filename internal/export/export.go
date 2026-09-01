@@ -1,5 +1,5 @@
-// Package export serializes findings and inventory to JSON, CSV, and SARIF 2.1.0.
-// SARIF lets NHIID findings flow into GitHub code scanning, IDEs, and other SARIF consumers.
+// Package export serializes findings and inventory to JSON, CSV, and SARIF 2.1.0. SARIF lets
+// IdentityAttackGraph findings flow into GitHub code scanning, IDEs, and other SARIF consumers.
 package export
 
 import (

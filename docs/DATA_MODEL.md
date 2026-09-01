@@ -62,7 +62,7 @@ A *managed* secret object (Secrets Manager / Secret Manager / Vault / K8s Secret
 - `store` enum: `aws_secrets_manager | gcp_secret_manager | vault | k8s_secret | other`
 - `external_id` (ARN/name), `account_ref`
 - `last_rotated_at`, `rotation_enabled bool`, `version_count int`
-- `material_fingerprint` (sha256 of value if NHIID ever sees it — usually null)
+- `material_fingerprint` (sha256 of value if IdentityAttackGraph ever sees it — usually null)
 - `referenced_by_count int` (cache)
 
 ### roles

@@ -1,8 +1,8 @@
 # Alerting
 
-NHIID closes the **detect → notify** loop: after each detection pass the worker dispatches **new**
-findings at or above a severity threshold to a Slack incoming webhook or a generic JSON webhook.
-Disabled by default; enable per environment.
+IdentityAttackGraph closes the **detect → notify** loop: after each detection pass the worker
+dispatches **new** findings at or above a severity threshold to a Slack incoming webhook or a
+generic JSON webhook. Disabled by default; enable per environment.
 
 ## How it works
 

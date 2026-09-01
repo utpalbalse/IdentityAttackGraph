@@ -1,7 +1,7 @@
-// Package graph implements NHIID's in-memory directed property graph and the traversal logic
-// used for blast-radius and attack-path reasoning. It is loaded from the persisted
-// graph_nodes/graph_edges projection (see internal/store) for a bounded working set (by account
-// or scope), keeping memory bounded at scale.
+// Package graph implements IdentityAttackGraph's in-memory directed property graph and the
+// traversal logic used for blast-radius and attack-path reasoning. It is loaded from the persisted
+// graph_nodes/graph_edges projection (see internal/store) for a bounded working set (by account or
+// scope), keeping memory bounded at scale.
 //
 // This is implemented from scratch — no external graph library — because the traversal semantics
 // (privilege-aware paths to crown jewels, condition-aware trust edges) are domain-specific.
