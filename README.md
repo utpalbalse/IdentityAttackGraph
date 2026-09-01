@@ -66,7 +66,7 @@ The **attack-graph view** projects every capability edge as a hierarchical kill 
 Filtering to **crown-jewel paths** collapses the estate to just what an attacker would actually walk. Here, five distinct routes to a crown jewel across AWS, GCP, and Kubernetes:
 
 <div align="center">
-<img src="assets/attack-graph-zoom.png" alt="Crown-jewel paths only. Five attack routes: two Kubernetes pods federating into cluster secrets, a GCP CI account impersonating a project owner, an over-scoped AI agent reaching Secrets Manager, and a leaked AWS key assuming an admin role into an S3 bucket" width="92%"/>
+<img src="assets/crown-jewel-paths.png" alt="Crown-jewel paths only. Five attack routes: two Kubernetes pods federating into cluster secrets, a GCP CI account impersonating a project owner, an over-scoped AI agent reaching Secrets Manager, and a leaked AWS key assuming an admin role into an S3 bucket" width="92%"/>
 </div>
 
 ### Trace a path, or a blast radius, on hover
